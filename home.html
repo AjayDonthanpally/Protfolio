@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">l̥ōl̥ō
+  <title>portfolio | Ajay Donthanpally</title>
+  <style>
+      body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      font-family: 'Snap ITC', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .text {
+      font-size: 4rem;
+      color: #9c6d26;
+      text-shadow: 0 0 8px #f2f6f7, 0 0 15px #00ffe1;
+      z-index: 2;
+      position: relative;
+      display: flex;
+      white-space: nowrap;
+    }
+
+    .text span {
+      display: inline-block;
+      opacity: 1;
+      transform: translateX(0);
+      animation: wipe-exit 2s forwards;
+    }
+
+    @keyframes wipe-exit {
+      0% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-100px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+<div class="text" id="wipeText"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+  // Initialize particles
+  particlesJS("particles-js", {
+    "particles": {
+      "number": { "value": 70 },
+      "color": { "value": "#f2f3f5" },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.5 },
+      "size": { "value": 3 },
+      "line_linked": { "enable": true, "color": "#f2f6f7", "opacity": 0.3 },
+      "move": { "enable": true, "speed": 2.2 }
+    },
+    "retina_detect": true
+  });
+
+  // Wipe text logic
+  const text = "  Donthanpally Ajay";
+  const container = document.getElementById('wipeText');
+
+  [...text].forEach((char, i) => {
+    const span = document.createElement('span');
+    span.textContent = char;
+    span.style.animationDelay = `${i * 0.1}s`;
+    container.appendChild(span);
+  });
+
+  // Calculate total duration of animation
+  const durationPerChar = 3; // seconds
+  const delayPerChar = 0.1; // seconds
+  const totalTime = (durationPerChar + (text.length * delayPerChar)) * 650;
+
+  // Redirect after wipe
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, totalTime);
+</script>
+
+</body>
+</html>
